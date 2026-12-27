@@ -1,0 +1,47 @@
+{
+  "title": "WCAG 2.2 / EU EAA / ADA & AI-Readiness Auditor Input",
+  "description": "Pass one or more website URLs to audit for WCAG 2.2 AA accessibility issues, EU EAA statement compliance, AI crawler readiness (robots.txt & llms.txt), CMS stack, and public contact emails.",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "urls": {
+      "title": "Target Website URLs",
+      "type": "array",
+      "description": "List of HTTP/HTTPS website URLs to audit in bulk (e.g., prospects exported from Google Maps, Shopify leads, or your client portfolio).",
+      "editor": "stringList",
+      "prefill": [
+        "https://packcrop.com/"
+      ],
+      "minItems": 1
+    },
+    "checkRobotsAndLlms": {
+      "title": "Check robots.txt & llms.txt (AI Crawler Readiness)",
+      "type": "boolean",
+      "description": "Fetch /robots.txt and /llms.txt on each target domain to detect whether GPTBot, ClaudeBot, PerplexityBot, or OAI-SearchBot are blocked.",
+      "default": true
+    },
+    "extractContactsAndTech": {
+      "title": "Extract CMS Tech Stack & Public Contact Emails",
+      "type": "boolean",
+      "description": "Detect Shopify, WooCommerce, WordPress, Webflow, Wix, Squarespace, Magento, Next.js, or Astro and extract public business contact emails for agency outreach (Clay / n8n).",
+      "default": true
+    },
+    "maxConcurrency": {
+      "title": "Max Concurrency",
+      "type": "integer",
+      "description": "Maximum number of URLs to audit in parallel.",
+      "default": 5,
+      "minimum": 1,
+      "maximum": 20
+    },
+    "timeoutSecs": {
+      "title": "Request Timeout (seconds)",
+      "type": "integer",
+      "description": "HTTP timeout per target website request.",
+      "default": 15,
+      "minimum": 5,
+      "maximum": 60
+    }
+  },
+  "required": ["urls"]
+}

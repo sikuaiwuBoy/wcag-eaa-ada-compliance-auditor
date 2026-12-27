@@ -1,0 +1,19 @@
+{
+  "name": "wcag-eaa-ada-compliance-auditor",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Bulk WCAG 2.2 AA, EU European Accessibility Act (EAA), US ADA & AI-Readiness (llms.txt/robots/JSON-LD) website compliance auditor with CMS detection and agency outreach pitch summary. Pure HTTP + Cheerio for ultra-low compute cost.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test test/auditor.test.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.0",
+    "cheerio": "^1.0.0"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "license": "MIT"
+}

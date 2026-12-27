@@ -1,0 +1,56 @@
+{
+  "actorSpecification": 1,
+  "name": "wcag-eaa-ada-compliance-auditor",
+  "title": "WCAG 2.2 / EU EAA / ADA & AI-Readiness Bulk Website Auditor",
+  "description": "Audit hundreds of websites in seconds for WCAG 2.2 AA, EU European Accessibility Act (EAA), US ADA risks, plus AI-crawler readiness (robots.txt GPTBot/ClaudeBot/PerplexityBot, llms.txt, JSON-LD). Extracts CMS/tech stack, public contact emails, and an agency-ready outreach pitch summary. Zero headless browser overhead — pay only per successfully audited page.",
+  "version": "1.0",
+  "buildTag": "latest",
+  "input": "./input_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": {
+      "actorSpecification": 1,
+      "title": "Compliance & AI-Readiness Audit Results",
+      "views": {
+        "overview": {
+          "title": "Agency Overview",
+          "transformation": {
+            "fields": [
+              "url",
+              "complianceScore",
+              "riskTier",
+              "totalIssues",
+              "criticalIssues",
+              "seriousIssues",
+              "aiReadinessScore",
+              "hasLlmsTxt",
+              "hasAccessibilityStatement",
+              "platform",
+              "contactEmails",
+              "agencyPitchSummary",
+              "error"
+            ]
+          },
+          "display": {
+            "component": "table",
+            "properties": {
+              "url": { "label": "URL", "format": "link" },
+              "complianceScore": { "label": "WCAG Score", "format": "number" },
+              "riskTier": { "label": "Risk Tier", "format": "text" },
+              "totalIssues": { "label": "Issues", "format": "number" },
+              "criticalIssues": { "label": "Critical", "format": "number" },
+              "seriousIssues": { "label": "Serious", "format": "number" },
+              "aiReadinessScore": { "label": "AI Score", "format": "number" },
+              "hasLlmsTxt": { "label": "llms.txt", "format": "boolean" },
+              "hasAccessibilityStatement": { "label": "EAA Statement", "format": "boolean" },
+              "platform": { "label": "CMS / Stack", "format": "text" },
+              "contactEmails": { "label": "Emails", "format": "array" },
+              "agencyPitchSummary": { "label": "Outreach Pitch Summary", "format": "text" },
+              "error": { "label": "Error", "format": "text" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
