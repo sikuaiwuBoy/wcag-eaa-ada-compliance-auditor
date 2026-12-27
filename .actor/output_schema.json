@@ -1,0 +1,16 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "WCAG 2.2 / EU EAA / ADA & AI-Readiness Audit Results",
+  "properties": {
+    "overview": {
+      "type": "string",
+      "title": "Agency Overview (Table)",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    },
+    "dataset": {
+      "type": "string",
+      "title": "Full JSON Dataset",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}
